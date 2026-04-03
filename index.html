@@ -1,0 +1,640 @@
+<div style="padding: 1rem 0;">
+  <!-- B.Tech Year Selection Buttons -->
+  <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; flex-wrap: wrap;">
+    <label style="font-size: 14px; color: var(--color-text-secondary); min-width: 110px;">B.Tech Year</label>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <button class="year-btn active" data-year="all" style="padding: 8px 20px; font-size: 14px; font-weight: 500; background: var(--color-background-info); color: var(--color-text-info); border: none; border-radius: var(--border-radius-md); cursor: pointer;">All Years</button>
+      <button class="year-btn" data-year="1" style="padding: 8px 20px; font-size: 14px; font-weight: 500; background: var(--color-background-secondary); color: var(--color-text-primary); border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); cursor: pointer;">First Year</button>
+      <button class="year-btn" data-year="2" style="padding: 8px 20px; font-size: 14px; font-weight: 500; background: var(--color-background-secondary); color: var(--color-text-primary); border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); cursor: pointer;">Second Year</button>
+      <button class="year-btn" data-year="3" style="padding: 8px 20px; font-size: 14px; font-weight: 500; background: var(--color-background-secondary); color: var(--color-text-primary); border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); cursor: pointer;">Third Year</button>
+      <button class="year-btn" data-year="4" style="padding: 8px 20px; font-size: 14px; font-weight: 500; background: var(--color-background-secondary); color: var(--color-text-primary); border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); cursor: pointer;">Fourth Year</button>
+    </div>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; flex-wrap: wrap;">
+    <label style="font-size: 14px; color: var(--color-text-secondary); min-width: 110px;">Specialization</label>
+    <select id="spec-filter" style="flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); background: var(--color-background-primary); color: var(--color-text-primary);">
+      <option value="all">All Specializations</option>
+      <option value="web">Web Development</option>
+      <option value="mobile">Mobile Development</option>
+      <option value="ml">Machine Learning / AI</option>
+      <option value="data">Data Science</option>
+      <option value="cloud">Cloud Computing</option>
+      <option value="iot">IoT & Embedded</option>
+      <option value="blockchain">Blockchain</option>
+      <option value="cyber">Cybersecurity</option>
+    </select>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 1.5rem;">
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem;">
+      <p style="font-size: 13px; color: var(--color-text-secondary); margin: 0 0 4px;">Total Projects</p>
+      <p style="font-size: 24px; font-weight: 500; margin: 0;" id="total-count">48</p>
+    </div>
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem;">
+      <p style="font-size: 13px; color: var(--color-text-secondary); margin: 0 0 4px;">Avg Completion Time</p>
+      <p style="font-size: 24px; font-weight: 500; margin: 0;">2-6 weeks</p>
+    </div>
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem;">
+      <p style="font-size: 13px; color: var(--color-text-secondary); margin: 0 0 4px;">Job Readiness</p>
+      <p style="font-size: 24px; font-weight: 500; margin: 0;">High</p>
+    </div>
+  </div>
+
+  <div id="projects-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px;"></div>
+</div>
+
+<script>
+// Function to send prompt to chat
+function sendPrompt(message) {
+  if (window.parent && window.parent.postMessage) {
+    window.parent.postMessage({
+      type: 'sendPrompt',
+      prompt: message
+    }, '*');
+  } else {
+    alert('Details: ' + message);
+  }
+}
+
+// Function to show project details
+function showProjectDetails(title, tools, description) {
+  const detailsMessage = `📚 PROJECT: ${title}\n\n` +
+    `🔧 TECH STACK: ${tools}\n\n` +
+    `📝 DESCRIPTION: ${description}\n\n` +
+    `💡 For a detailed implementation guide with step-by-step instructions, ask me:\n\n` +
+    `"Give me a detailed implementation guide for: ${title}"`;
+  
+  alert(detailsMessage);
+}
+
+const projects = [
+  // First Year Projects - Foundation Building
+  {
+    spec: 'web',
+    year: 1,
+    title: 'Personal Portfolio Website',
+    description: 'Build a responsive portfolio site using HTML, CSS, and JavaScript to showcase your skills and projects',
+    tools: ['HTML5', 'CSS3', 'JavaScript'],
+    impact: 'Medium',
+    difficulty: 'Low'
+  },
+  {
+    spec: 'web',
+    year: 1,
+    title: 'To-Do List Application',
+    description: 'Create an interactive to-do app with CRUD operations and local storage',
+    tools: ['JavaScript', 'HTML', 'CSS'],
+    impact: 'Medium',
+    difficulty: 'Low'
+  },
+  {
+    spec: 'data',
+    year: 1,
+    title: 'Student Grade Calculator',
+    description: 'Build a Python program to calculate and analyze student grades with statistical insights',
+    tools: ['Python', 'Pandas', 'Matplotlib'],
+    impact: 'Low',
+    difficulty: 'Low'
+  },
+  {
+    spec: 'web',
+    year: 1,
+    title: 'Weather App using API',
+    description: 'Fetch and display weather data from OpenWeatherMap API',
+    tools: ['JavaScript', 'REST API', 'HTML/CSS'],
+    impact: 'Medium',
+    difficulty: 'Low'
+  },
+  {
+    spec: 'ml',
+    year: 1,
+    title: 'Simple Linear Regression Model',
+    description: 'Implement basic linear regression from scratch and use it on a dataset',
+    tools: ['Python', 'NumPy', 'Matplotlib'],
+    impact: 'Medium',
+    difficulty: 'Low'
+  },
+  {
+    spec: 'iot',
+    year: 1,
+    title: 'LED Control with Arduino',
+    description: 'Build basic IoT project controlling LEDs through Arduino and sensors',
+    tools: ['Arduino', 'C++', 'Sensors'],
+    impact: 'Low',
+    difficulty: 'Low'
+  },
+
+  // Second Year Projects - Intermediate Skills
+  {
+    spec: 'web',
+    year: 2,
+    title: 'Full-Stack Blog Platform',
+    description: 'Create a blogging platform with user authentication, CRUD operations, and database integration',
+    tools: ['Node.js', 'Express', 'MongoDB', 'React'],
+    impact: 'High',
+    difficulty: 'Medium'
+  },
+  {
+    spec: 'web',
+    year: 2,
+    title: 'E-commerce Website',
+    description: 'Build an online shopping site with cart, payment gateway, and admin panel',
+    tools: ['React', 'Node.js', 'MySQL', 'Stripe API'],
+    impact: 'High',
+    difficulty: 'Medium'
+  },
+  {
+    spec: 'mobile',
+    year: 2,
+    title: 'Expense Tracker Mobile App',
+    description: 'Develop a cross-platform mobile app to track daily expenses with charts',
+    tools: ['React Native', 'Firebase', 'Chart.js'],
+    impact: 'High',
+    difficulty: 'Medium'
+  },
+  {
+    spec: 'ml',
+    year: 2,
+    title: 'Image Classification Model',
+    description: 'Train a CNN model to classify images using TensorFlow or PyTorch',
+    tools: ['Python', 'TensorFlow', 'Keras', 'OpenCV'],
+    impact: 'High',
+    difficulty: 'Medium'
+  },
+  {
+    spec: 'data',
+    year: 2,
+    title: 'Sales Data Analytics Dashboard',
+    description: 'Create an interactive dashboard to visualize sales trends and insights',
+    tools: ['Python', 'Pandas', 'Plotly', 'Streamlit'],
+    impact: 'High',
+    difficulty: 'Medium'
+  },
+  {
+    spec: 'cyber',
+    year: 2,
+    title: 'Password Strength Checker',
+    description: 'Build a tool to analyze password strength and suggest improvements',
+    tools: ['Python', 'Regex', 'Flask'],
+    impact: 'Medium',
+    difficulty: 'Low'
+  },
+  {
+    spec: 'iot',
+    year: 2,
+    title: 'Home Automation System',
+    description: 'Control home appliances remotely using IoT devices and mobile app',
+    tools: ['Raspberry Pi', 'Python', 'MQTT', 'Android'],
+    impact: 'High',
+    difficulty: 'Medium'
+  },
+  {
+    spec: 'blockchain',
+    year: 2,
+    title: 'Simple Cryptocurrency Wallet',
+    description: 'Create a basic crypto wallet with transaction capabilities',
+    tools: ['JavaScript', 'Web3.js', 'Ethereum'],
+    impact: 'High',
+    difficulty: 'Medium'
+  },
+
+  // Third Year Projects - Advanced Applications
+  {
+    spec: 'web',
+    year: 3,
+    title: 'Real-time Chat Application',
+    description: 'Build a scalable chat app with WebSocket, group chats, and file sharing',
+    tools: ['Node.js', 'Socket.io', 'React', 'Redis'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'web',
+    year: 3,
+    title: 'Video Streaming Platform',
+    description: 'Create a Netflix-like platform with video upload, streaming, and recommendations',
+    tools: ['React', 'Node.js', 'AWS S3', 'MongoDB'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'mobile',
+    year: 3,
+    title: 'Food Delivery Mobile App',
+    description: 'Full-featured food delivery app with real-time tracking and payments',
+    tools: ['Flutter', 'Firebase', 'Google Maps API', 'Razorpay'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'ml',
+    year: 3,
+    title: 'Facial Recognition System',
+    description: 'Implement face detection and recognition for attendance or security',
+    tools: ['Python', 'OpenCV', 'Deep Learning', 'TensorFlow'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'ml',
+    year: 3,
+    title: 'Sentiment Analysis Tool',
+    description: 'Analyze sentiment from social media posts or product reviews using NLP',
+    tools: ['Python', 'NLTK', 'Transformers', 'Flask'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'data',
+    year: 3,
+    title: 'Stock Price Prediction System',
+    description: 'Predict stock prices using time series analysis and machine learning',
+    tools: ['Python', 'LSTM', 'Pandas', 'Scikit-learn'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'cloud',
+    year: 3,
+    title: 'Serverless API with AWS',
+    description: 'Build a serverless REST API using AWS Lambda and API Gateway',
+    tools: ['AWS Lambda', 'API Gateway', 'DynamoDB', 'Python'],
+    impact: 'High',
+    difficulty: 'Medium'
+  },
+  {
+    spec: 'cyber',
+    year: 3,
+    title: 'Network Intrusion Detection System',
+    description: 'Detect and alert on suspicious network activities using ML',
+    tools: ['Python', 'Wireshark', 'Scikit-learn', 'Snort'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'blockchain',
+    year: 3,
+    title: 'Decentralized Voting System',
+    description: 'Create a blockchain-based voting platform ensuring transparency',
+    tools: ['Solidity', 'Ethereum', 'Web3.js', 'React'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'iot',
+    year: 3,
+    title: 'Smart Agriculture Monitoring',
+    description: 'IoT system to monitor soil moisture, temperature, and automate irrigation',
+    tools: ['Arduino', 'Raspberry Pi', 'Sensors', 'ThingSpeak'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+
+  // Fourth Year Projects - Industry-Ready
+  {
+    spec: 'web',
+    year: 4,
+    title: 'Social Media Platform',
+    description: 'Build a complete social network with posts, stories, messaging, and notifications',
+    tools: ['React', 'Node.js', 'GraphQL', 'PostgreSQL', 'Redis'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'web',
+    year: 4,
+    title: 'Online Learning Management System',
+    description: 'Complete LMS with course creation, video lectures, assignments, and certifications',
+    tools: ['Next.js', 'Node.js', 'MongoDB', 'AWS', 'Stripe'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'mobile',
+    year: 4,
+    title: 'Healthcare Appointment App',
+    description: 'Doctor appointment booking with telemedicine, records, and prescriptions',
+    tools: ['Flutter', 'Node.js', 'MongoDB', 'WebRTC', 'Twilio'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'mobile',
+    year: 4,
+    title: 'Fitness Tracking App with AI',
+    description: 'AI-powered fitness app with workout plans, nutrition, and progress tracking',
+    tools: ['React Native', 'TensorFlow Lite', 'Firebase', 'HealthKit'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'ml',
+    year: 4,
+    title: 'Autonomous Vehicle Simulation',
+    description: 'Self-driving car simulation using computer vision and reinforcement learning',
+    tools: ['Python', 'TensorFlow', 'OpenCV', 'ROS', 'Unity'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'ml',
+    year: 4,
+    title: 'Medical Image Diagnosis AI',
+    description: 'Detect diseases from X-rays or MRI scans using deep learning',
+    tools: ['Python', 'PyTorch', 'CNN', 'DICOM', 'Flask'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'ml',
+    year: 4,
+    title: 'Voice Assistant Application',
+    description: 'Build an AI voice assistant with speech recognition and NLP',
+    tools: ['Python', 'Speech Recognition', 'NLP', 'DialogFlow'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'data',
+    year: 4,
+    title: 'Big Data Analytics Platform',
+    description: 'Process and analyze large datasets using distributed computing',
+    tools: ['Apache Spark', 'Hadoop', 'Kafka', 'Python', 'Tableau'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'data',
+    year: 4,
+    title: 'Customer Churn Prediction',
+    description: 'Predict customer churn for businesses using machine learning',
+    tools: ['Python', 'Scikit-learn', 'XGBoost', 'Power BI'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'cloud',
+    year: 4,
+    title: 'Microservices Architecture',
+    description: 'Design and deploy a microservices-based application with Docker and Kubernetes',
+    tools: ['Docker', 'Kubernetes', 'Node.js', 'MongoDB', 'RabbitMQ'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'cloud',
+    year: 4,
+    title: 'CI/CD Pipeline Implementation',
+    description: 'Set up automated testing and deployment pipeline for applications',
+    tools: ['Jenkins', 'GitHub Actions', 'Docker', 'AWS', 'Terraform'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'cyber',
+    year: 4,
+    title: 'Penetration Testing Framework',
+    description: 'Automated security testing tool to identify vulnerabilities',
+    tools: ['Python', 'Metasploit', 'Nmap', 'Burp Suite'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'cyber',
+    year: 4,
+    title: 'Secure File Encryption System',
+    description: 'End-to-end encrypted file sharing system with zero-knowledge architecture',
+    tools: ['Python', 'Cryptography', 'React', 'Node.js'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'blockchain',
+    year: 4,
+    title: 'NFT Marketplace Platform',
+    description: 'Create a marketplace for minting and trading NFTs',
+    tools: ['Solidity', 'Ethereum', 'IPFS', 'React', 'Hardhat'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'blockchain',
+    year: 4,
+    title: 'Supply Chain Tracking System',
+    description: 'Blockchain-based system to track products from manufacture to delivery',
+    tools: ['Hyperledger Fabric', 'Node.js', 'React', 'CouchDB'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'iot',
+    year: 4,
+    title: 'Smart City Infrastructure',
+    description: 'Integrated IoT solution for traffic, parking, and energy management',
+    tools: ['Raspberry Pi', 'AWS IoT', 'MQTT', 'Node.js', 'MongoDB'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'iot',
+    year: 4,
+    title: 'Industrial IoT Monitoring',
+    description: 'Real-time monitoring and predictive maintenance for industrial equipment',
+    tools: ['PLC', 'Python', 'InfluxDB', 'Grafana', 'Edge Computing'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'web',
+    year: 4,
+    title: 'Job Portal with AI Matching',
+    description: 'Job platform with AI-powered candidate-job matching and resume parsing',
+    tools: ['React', 'Node.js', 'ML', 'MongoDB', 'Elasticsearch'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+
+  // Additional projects across years
+  {
+    spec: 'web',
+    year: 2,
+    title: 'Task Management System',
+    description: 'Kanban-style project management tool with team collaboration',
+    tools: ['Vue.js', 'Node.js', 'PostgreSQL'],
+    impact: 'High',
+    difficulty: 'Medium'
+  },
+  {
+    spec: 'mobile',
+    year: 3,
+    title: 'Ride Sharing Application',
+    description: 'Uber-like app with real-time GPS tracking and payment integration',
+    tools: ['React Native', 'Node.js', 'MongoDB', 'Google Maps'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'data',
+    year: 3,
+    title: 'COVID-19 Data Tracker',
+    description: 'Interactive dashboard showing COVID statistics and trends',
+    tools: ['Python', 'Dash', 'Plotly', 'Pandas'],
+    impact: 'High',
+    difficulty: 'Medium'
+  },
+  {
+    spec: 'ml',
+    year: 4,
+    title: 'Fake News Detection',
+    description: 'NLP-based system to identify and flag fake news articles',
+    tools: ['Python', 'BERT', 'TensorFlow', 'Flask'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'cloud',
+    year: 3,
+    title: 'Cloud Storage Service',
+    description: 'Build your own Dropbox-like file storage and sharing service',
+    tools: ['Node.js', 'AWS S3', 'React', 'MongoDB'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'web',
+    year: 3,
+    title: 'Restaurant Reservation System',
+    description: 'Online table booking with menu display and payment',
+    tools: ['React', 'Node.js', 'MySQL', 'Stripe'],
+    impact: 'Medium',
+    difficulty: 'Medium'
+  },
+  {
+    spec: 'mobile',
+    year: 4,
+    title: 'Augmented Reality Shopping App',
+    description: 'AR app to visualize products in real environment before buying',
+    tools: ['ARKit', 'Swift', 'Firebase', 'TensorFlow'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'data',
+    year: 4,
+    title: 'Recommendation Engine',
+    description: 'Build collaborative filtering system for product recommendations',
+    tools: ['Python', 'Surprise', 'Pandas', 'FastAPI'],
+    impact: 'High',
+    difficulty: 'High'
+  },
+  {
+    spec: 'cyber',
+    year: 3,
+    title: 'Multi-Factor Authentication System',
+    description: 'Implement secure MFA with OTP, biometric, and authenticator app',
+    tools: ['Node.js', 'React', 'JWT', 'Twilio'],
+    impact: 'High',
+    difficulty: 'Medium'
+  },
+];
+
+const specLabels = {
+  'web': 'Web Development',
+  'mobile': 'Mobile Development',
+  'ml': 'Machine Learning / AI',
+  'data': 'Data Science',
+  'cloud': 'Cloud Computing',
+  'iot': 'IoT & Embedded',
+  'blockchain': 'Blockchain',
+  'cyber': 'Cybersecurity'
+};
+
+const specColors = {
+  'web': { bg: '#E6F1FB', text: '#0C447C', border: '#185FA5' },
+  'mobile': { bg: '#FBEAF0', text: '#72243E', border: '#993556' },
+  'ml': { bg: '#EEEDFE', text: '#3C3489', border: '#534AB7' },
+  'data': { bg: '#E1F5EE', text: '#085041', border: '#0F6E56' },
+  'cloud': { bg: '#EAF3DE', text: '#27500A', border: '#3B6D11' },
+  'iot': { bg: '#FAEEDA', text: '#633806', border: '#854F0B' },
+  'blockchain': { bg: '#FAECE7', text: '#712B13', border: '#993C1D' },
+  'cyber': { bg: '#FFE5E5', text: '#8B0000', border: '#B22222' }
+};
+
+const difficultyColors = {
+  'Low': { bg: 'var(--color-background-success)', text: 'var(--color-text-success)' },
+  'Medium': { bg: 'var(--color-background-warning)', text: 'var(--color-text-warning)' },
+  'High': { bg: 'var(--color-background-danger)', text: 'var(--color-text-danger)' }
+};
+
+function renderProjects() {
+  const specFilter = document.getElementById('spec-filter').value;
+  const yearFilter = document.querySelector('.year-btn.active').dataset.year;
+  
+  let filtered = projects;
+  
+  if (specFilter !== 'all') {
+    filtered = filtered.filter(p => p.spec === specFilter);
+  }
+  
+  if (yearFilter !== 'all') {
+    filtered = filtered.filter(p => p.year === parseInt(yearFilter));
+  }
+  
+  document.getElementById('total-count').textContent = filtered.length;
+  
+  const container = document.getElementById('projects-container');
+  container.innerHTML = filtered.map(p => {
+    const colors = specColors[p.spec];
+    const diffColors = difficultyColors[p.difficulty];
+    
+    return `
+      <div style="background: var(--color-background-primary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); padding: 1rem 1.25rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+          <div style="background: ${colors.bg}; color: ${colors.text}; font-size: 12px; padding: 4px 10px; border-radius: var(--border-radius-md); font-weight: 500;">
+            ${specLabels[p.spec]}
+          </div>
+          <div style="font-size: 12px; color: var(--color-text-secondary); font-weight: 600;">Year ${p.year}</div>
+        </div>
+        
+        <h3 style="font-size: 16px; font-weight: 500; margin: 8px 0; line-height: 1.3;">${p.title}</h3>
+        <p style="font-size: 13px; color: var(--color-text-secondary); margin: 0 0 12px; line-height: 1.5;">${p.description}</p>
+        
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;">
+          ${p.tools.map(tool => `
+            <span style="font-size: 11px; background: var(--color-background-secondary); color: var(--color-text-secondary); padding: 3px 8px; border-radius: var(--border-radius-md);">${tool}</span>
+          `).join('')}
+        </div>
+        
+        <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 0.5px solid var(--color-border-tertiary);">
+          <div style="display: flex; gap: 8px;">
+            <span style="font-size: 11px; background: ${diffColors.bg}; color: ${diffColors.text}; padding: 3px 8px; border-radius: var(--border-radius-md); font-weight: 500;">${p.difficulty}</span>
+            <span style="font-size: 11px; background: var(--color-background-info); color: var(--color-text-info); padding: 3px 8px; border-radius: var(--border-radius-md); font-weight: 500;">${p.impact} Impact</span>
+          </div>
+          <button onclick="showProjectDetails('${p.title.replace(/'/g, "\\'")}', '${p.tools.join(', ')}', '${p.description.replace(/'/g, "\\'")}')" style="font-size: 12px; padding: 4px 10px; color: var(--color-text-info); background: none; border: none; cursor: pointer; text-decoration: underline;">Details ↗</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+document.getElementById('spec-filter').addEventListener('change', renderProjects);
+
+document.querySelectorAll('.year-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.year-btn').forEach(b => {
+      b.style.background = 'var(--color-background-secondary)';
+      b.style.color = 'var(--color-text-primary)';
+      b.style.border = '1px solid var(--color-border-tertiary)';
+      b.classList.remove('active');
+    });
+    btn.style.background = 'var(--color-background-info)';
+    btn.style.color = 'var(--color-text-info)';
+    btn.style.border = 'none';
+    btn.classList.add('active');
+    renderProjects();
+  });
+});
+
+renderProjects();
+</script>
